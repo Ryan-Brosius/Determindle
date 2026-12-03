@@ -165,7 +165,7 @@ a { color: var(--yellow); }
 /* ---------- Board ---------- */
 .board { margin-top: 12px; }
 .board-scroll { overflow-x: auto; padding-bottom: 8px; }
-.row { display: grid; grid-template-columns: 92px repeat(7, minmax(96px, 1fr)); gap: 6px; margin-bottom: 6px; min-width: 780px; }
+.row { display: grid; grid-template-columns: 92px repeat(6, minmax(96px, 1fr)); gap: 6px; margin-bottom: 6px; min-width: 690px; }
 .row-header { position: sticky; top: 0; }
 .cell-h { font-family: var(--font-head); font-size: 15px; text-align: center; border-bottom: 3px solid var(--fg); padding: 4px 2px; }
 .cell-portrait { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 3px solid var(--fg); padding: 4px; min-height: 84px; }

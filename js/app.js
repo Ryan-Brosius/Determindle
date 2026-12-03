@@ -37,7 +37,7 @@
     const STORE_KEY = 'determindle:v1';
     const FLIP_STAGGER = 220;
     const FLIP_TIME = 520;
-    const COLUMNS = ['game', 'debut', 'species', 'home', 'role', 'colour', 'fights'];
+    const COLUMNS = ['game', 'debut', 'species', 'home', 'role', 'fights'];
 
     // ---------- DOM ----------
     const $ = (id) => document.getElementById(id);
@@ -77,10 +77,7 @@
 
     // ---------- Helpers ----------
     const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 'es'.slice(w.endsWith('s') ? 0 : 1)}`;
-    const COLOUR_HEX = {
-        Red: '#e03b3b', Orange: '#ff8a1c', Yellow: '#ffd51a', Green: '#3fbf5a', Blue: '#3f7fff',
-        Purple: '#9b59d6', Pink: '#ff79c6', White: '#f2f2f2', Black: '#2b2b2b'
-    };
+    const FALLBACK_BG = ['#e03b3b', '#3f7fff', '#9b59d6', '#2b8a4a', '#b8561c', '#2b2b2b'];
     function avatar(el, c) {
         el.className = el.className.replace(/\b(light-text|has-img)\b/g, '').trim();
         el.classList.add('avatar');
@@ -100,8 +97,8 @@
         }
         const words = c.name.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean);
         el.textContent = (words.length > 1 ? words[0][0] + words[1][0] : c.name.slice(0, 2)).toUpperCase();
-        el.style.background = COLOUR_HEX[c.colour] || '#777';
-        if (['Black', 'Purple', 'Blue', 'Red'].includes(c.colour)) el.classList.add('light-text');
+        el.style.background = FALLBACK_BG[[...c.name].reduce((h, ch) => h + ch.charCodeAt(0), 0) % FALLBACK_BG.length];
+        el.classList.add('light-text');
         el.title = c.name;
     }
     function toast(msg, ms = 2400) {
@@ -253,7 +250,6 @@
         r.species = compareList(a.species, g.species);
         r.home = compareList(a.home, g.home);
         r.role = compareList(a.role, g.role);
-        r.colour = a.colour === g.colour ? 'correct' : 'incorrect';
         r.fights = compareList(a.fights, g.fights);
         return r;
     }
@@ -305,7 +301,7 @@
         if (n === 5) return '* You feel your sins crawling on your back.\n* (Just kidding. Keep going.)';
         if (n === 10) return '* Ten guesses. Stay determined.';
         if (n === 20) return '* ...you\'re really committed to this, huh.';
-        const pool = ['* Not quite.', '* Wrong, but closer. Maybe.', '* The colours shift ominously.', '* Somewhere, a dog barks.', '* Not them.'];
+        const pool = ['* Not quite.', '* Wrong, but closer. Maybe.', '* The air shifts ominously.', '* Somewhere, a dog barks.', '* Not them.'];
         return pool[n % pool.length];
     }
 

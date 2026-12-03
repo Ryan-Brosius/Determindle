@@ -2,7 +2,7 @@
 
 A daily guessing game for UNDERTALE and DELTARUNE characters (chapters 1-4), in the style of Wordle and Loldle. Play it at **https://ryanbrosius.com/Determindle/**.
 
-Guess a character and each attribute (game, debut, species, home, role, colour, what they fight with) turns green, yellow or red. A new character arrives every day at local midnight. It runs on the same structure as [ReZerodle](https://ryanbrosius.com/ReZerodle/).
+Guess a character and each attribute (game, debut, species, home, role, what they fight with) turns green, yellow or red. A new character arrives every day at local midnight. It runs on the same structure as [ReZerodle](https://ryanbrosius.com/ReZerodle/).
 
 ## Rules this project keeps
 - **Fan-made and non-commercial: no ads, no donations, no paid features.** Toby Fox's published fan policy bans crowdfunding and selling through big online stores. Ryan confirmed no ads on this game.
