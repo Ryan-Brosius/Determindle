@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Determindle · Daily UT/DR character guessing game (fan-made)</title>
+    <meta name="description" content="A fan-made daily guessing game for UNDERTALE and DELTARUNE characters. One character a day. Stay determined.">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:title" content="Determindle">
+    <meta property="og:description" content="* A daily character guessing game. * You are filled with DETERMINATION.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23f00' d='M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Both fonts are SIL Open Font License (free for web use) -->
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <header class="topbar">
+        <button class="icon-btn" id="sound-btn" aria-label="Toggle text sounds" title="Text sounds">♪</button>
+        <h1 class="logo" id="logo" title="Determindle">DETERMIN<span class="logo-dle">DLE</span></h1>
+        <span class="day-tag" id="chip-day">#1</span>
+    </header>
+
+    <main class="wrap">
+        <!-- Dialogue box with typewriter text -->
+        <section class="box dialogue" id="dialogue" aria-live="polite">
+            <div class="dialogue-text" id="dialogue-text"></div>
+        </section>
+
+        <!-- Progress chips -->
+        <section class="chips" aria-label="Your progress">
+            <div class="chip"><span class="chip-label">LV</span><span class="chip-value" id="chip-streak">0</span><span class="chip-sub">streak</span></div>
+            <div class="chip"><span class="chip-label">EXP</span><span class="chip-value" id="chip-best">0</span><span class="chip-sub">best</span></div>
+            <div class="chip"><span class="chip-label">TRY</span><span class="chip-value" id="chip-guesses">0</span><span class="chip-sub">guesses</span></div>
+        </section>
+
+        <!-- Search -->
+        <section class="box play" id="play-card">
+            <label class="play-label" for="search-input">* Who is hiding today?</label>
+            <div class="search" id="search">
+                <span class="search-star" aria-hidden="true">*</span>
+                <input type="text" id="search-input" placeholder="Type a name..." autocomplete="off" spellcheck="false"
+                       role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autofocus>
+                <ul class="options" id="options" role="listbox" hidden></ul>
+            </div>
+        </section>
+
+        <!-- Win -->
+        <section class="box win" id="win-card" hidden>
+            <div class="win-title" id="win-title">* YOU WON!</div>
+            <div class="win-answer">
+                <div class="avatar avatar-big" id="win-avatar"></div>
+                <div>
+                    <div class="win-name" id="win-name"></div>
+                    <div class="win-meta" id="win-meta"></div>
+                </div>
+            </div>
+            <div class="countdown">* Next character in <span id="countdown">--:--:--</span></div>
+        </section>
+
+        <!-- Battle menu -->
+        <nav class="battle-menu" aria-label="Menu">
+            <button class="bm-btn" id="help-btn"><span class="bm-icon" aria-hidden="true">?</span><span class="bm-label">ACT</span></button>
+            <button class="bm-btn" id="stats-btn"><span class="bm-icon" aria-hidden="true">≡</span><span class="bm-label">ITEM</span></button>
+            <button class="bm-btn" id="share-btn"><span class="bm-icon" aria-hidden="true">↗</span><span class="bm-label">SHARE</span></button>
+            <button class="bm-btn" id="mercy-btn"><span class="bm-icon" aria-hidden="true">×</span><span class="bm-label">MERCY</span></button>
+        </nav>
+
+        <!-- Legend -->
+        <section class="legend" id="legend" hidden>
+            <span><i class="dot is-correct"></i>Correct</span>
+            <span><i class="dot is-partial"></i>Partial</span>
+            <span><i class="dot is-incorrect"></i>Wrong</span>
+            <span><i class="dot dot-arrow">▲</i>Later</span>
+            <span><i class="dot dot-arrow">▼</i>Earlier</span>
+        </section>
+
+        <!-- Board -->
+        <section class="board" id="board" hidden>
+            <div class="board-scroll">
+                <div class="row row-header">
+                    <div class="cell-h">Who</div>
+                    <div class="cell-h">Game</div>
+                    <div class="cell-h">Debut</div>
+                    <div class="cell-h">Species</div>
+                    <div class="cell-h">Home</div>
+                    <div class="cell-h">Role</div>
+                    <div class="cell-h">Colour</div>
+                    <div class="cell-h">Fights with</div>
+                </div>
+                <div id="rows"></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>* A non-commercial fan game. UNDERTALE and DELTARUNE belong to Toby Fox. No ads, no official assets: all art, fonts and sounds here are original or openly licensed.</p>
+            <p>* Your stats are saved in this browser. Made by <a href="https://ryanbrosius.com">Ryan Brosius</a> · also try <a href="https://ryanbrosius.com/ReZerodle/">ReZerodle</a></p>
+            <p><button class="link-btn" id="choose-btn">* Choose your difficulty</button></p>
+        </footer>
+    </main>
+
+    <!-- Stats -->
+    <dialog class="modal" id="stats-modal" aria-labelledby="stats-title">
+        <form method="dialog"><button class="modal-close" aria-label="Close">×</button></form>
+        <h2 id="stats-title">* STATS</h2>
+        <div class="stat-grid">
+            <div class="stat"><div class="stat-value" id="st-played">0</div><div class="stat-label">Played</div></div>
+            <div class="stat"><div class="stat-value" id="st-winpct">0</div><div class="stat-label">Win %</div></div>
+            <div class="stat"><div class="stat-value" id="st-streak">0</div><div class="stat-label">Streak</div></div>
+            <div class="stat"><div class="stat-value" id="st-max">0</div><div class="stat-label">Best</div></div>
+        </div>
+        <p class="stat-row">Average guesses <strong id="st-avg">-</strong> · Best solve <strong id="st-bestsolve">-</strong></p>
+        <h3>* Last 14 days</h3>
+        <div class="calendar" id="st-calendar"></div>
+        <h3>* Guess distribution</h3>
+        <div class="dist" id="st-dist"></div>
+        <p class="stat-row">* Next character in <span id="countdown-modal">--:--:--</span></p>
+    </dialog>
+
+    <!-- Help -->
+    <dialog class="modal" id="help-modal" aria-labelledby="help-title">
+        <form method="dialog"><button class="modal-close" aria-label="Close">×</button></form>
+        <h2 id="help-title">* HOW TO PLAY</h2>
+        <p>* Guess today's character from UNDERTALE or DELTARUNE (chapters 1-4). No guess limit. Fewer is better.</p>
+        <p>* Every guess shows how close each attribute is:</p>
+        <ul class="help-list">
+            <li><i class="dot is-correct"></i>Green: exact match.</li>
+            <li><i class="dot is-partial"></i>Yellow: some overlap (for example one shared species or home).</li>
+            <li><i class="dot is-incorrect"></i>Red: no match.</li>
+            <li><i class="dot dot-arrow">▲</i>Debut arrows: the answer first appears later (▲) or earlier (▼). Order: UT, Ch.1, Ch.2, Ch.3, Ch.4.</li>
+        </ul>
+        <p>* "Both" means the character appears in both games. A new character arrives at midnight, your local time.</p>
+        <p>* MERCY gives up and shows the answer. It ends your streak. Spare yourself wisely.</p>
+        <p class="muted">* There may be secrets. There may not be. Nobody knows. Not even the person who made this.</p>
+    </dialog>
+
+    <!-- Mercy confirm -->
+    <dialog class="modal" id="mercy-modal" aria-labelledby="mercy-title">
+        <h2 id="mercy-title">* SPARE yourself?</h2>
+        <p>* You will see the answer and your streak will end.</p>
+        <div class="choice-row">
+            <button class="choice" id="mercy-yes">YES</button>
+            <button class="choice" id="mercy-no">NO</button>
+        </div>
+    </dialog>
+
+    <!-- "You can't actually choose" -->
+    <dialog class="modal" id="choose-modal" aria-labelledby="choose-title">
+        <h2 id="choose-title">* CHOOSE YOUR DIFFICULTY</h2>
+        <div class="choice-row" id="choose-row">
+            <button class="choice" data-d="EASY">EASY</button>
+            <button class="choice" data-d="NORMAL">NORMAL</button>
+            <button class="choice" data-d="HARD">HARD</button>
+        </div>
+        <p class="choose-msg" id="choose-msg"></p>
+    </dialog>
+
+    <!-- Rare glitch / Gaster screen (hidden) -->
+    <div class="void" id="void" hidden aria-hidden="true">
+        <div class="void-hands" id="void-hands"></div>
+        <div class="void-text" id="void-text"></div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/eggs.js"></script>
+</body>
+</html>
