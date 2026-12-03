@@ -82,8 +82,22 @@
         Purple: '#9b59d6', Pink: '#ff79c6', White: '#f2f2f2', Black: '#2b2b2b'
     };
     function avatar(el, c) {
-        el.className = el.className.replace(/\blight-text\b/, '').trim();
+        el.className = el.className.replace(/\b(light-text|has-img)\b/g, '').trim();
         el.classList.add('avatar');
+        el.style.background = '';
+        const src = typeof PORTRAITS !== 'undefined' && PORTRAITS[c.name];
+        if (src) {
+            el.textContent = '';
+            el.classList.add('has-img');
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = c.name;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            el.appendChild(img);
+            el.title = c.name;
+            return;
+        }
         const words = c.name.replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean);
         el.textContent = (words.length > 1 ? words[0][0] + words[1][0] : c.name.slice(0, 2)).toUpperCase();
         el.style.background = COLOUR_HEX[c.colour] || '#777';
@@ -269,8 +283,13 @@
         input.value = '';
         closeOptions();
         renderChips(true);
-        Sound.select();
         const delay = addRow(name, true);
+        if (correct) Sound.select();
+        else {
+            const r = compare(ANSWER, name);
+            const greens = COLUMNS.filter((k) => r[k] === 'correct').length;
+            setTimeout(() => (greens >= 4 ? Sound.heal() : Sound.hurt()), delay);
+        }
         document.dispatchEvent(new CustomEvent('determindle:guess', { detail: { name, correct, n } }));
         if (correct) {
             busy = true;
@@ -358,7 +377,8 @@
             if (!store.today.gaveUp) Sound.win();
             say(store.today.gaveUp
                 ? `* It was ${ANSWER}.\n* Tomorrow is another chance.`
-                : `* You got it! It was ${ANSWER}.\n${quip || '* You are filled with DETERMINATION.'}`);
+                : `* You got it! It was ${ANSWER}.\n${quip || '* You are filled with DETERMINATION.'}`,
+                { voice: ANSWER === 'Sans' ? 'sans' : ANSWER === 'Papyrus' ? 'papyrus' : 'default' });
             pop($('chip-streak').parentElement);
             setTimeout(openStats, 1600);
         } else {
@@ -428,12 +448,20 @@
     document.querySelectorAll('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
     $('stats-btn').addEventListener('click', openStats);
     $('help-btn').addEventListener('click', () => $('help-modal').showModal());
+    function renderSoundBtn() {
+        const b = $('sound-btn');
+        b.textContent = Sound.on ? '🔊' : '🔇';
+        b.classList.toggle('off', !Sound.on);
+        b.setAttribute('aria-pressed', String(Sound.on));
+    }
     $('sound-btn').addEventListener('click', () => {
         const on = Sound.toggle();
-        $('sound-btn').classList.toggle('off', !on);
-        toast(on ? '* Text sounds ON.' : '* Text sounds OFF.');
+        renderSoundBtn();
+        toast(on ? '* Sound ON.' : '* Sound OFF.');
     });
-    $('sound-btn').classList.toggle('off', !Sound.on);
+    renderSoundBtn();
+    document.querySelectorAll('.bm-btn, .choice').forEach((b) => b.addEventListener('mouseenter', () => Sound.move()));
+    ['help-btn', 'stats-btn'].forEach((id) => $(id).addEventListener('click', () => Sound.select()));
 
     // ---------- Share ----------
     function shareText() {

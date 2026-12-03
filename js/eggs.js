@@ -18,6 +18,7 @@
         const txt = $('void-text');
         txt.textContent = '';
         voidEl.hidden = false;
+        Sound.gaster();
         const text = lines.join('\n');
         let i = 0;
         clearInterval(voidTimer);
@@ -105,7 +106,11 @@
     };
     document.addEventListener('determindle:wrong', (e) => {
         const line = WRONG[e.detail.name];
-        if (line) { e.preventDefault(); D.say(line); }
+        if (line) {
+            e.preventDefault();
+            const n = e.detail.name;
+            D.say(line, { voice: n === 'Sans' ? 'sans' : n === 'Papyrus' ? 'papyrus' : 'default' });
+        }
     });
 
     // ---------- Logo: Lancer takeover after 5 clicks ----------

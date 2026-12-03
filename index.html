@@ -10,17 +10,14 @@
     <meta property="og:description" content="* A daily character guessing game. * You are filled with DETERMINATION.">
     <meta property="og:type" content="website">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23f00' d='M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z'/%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Both fonts are SIL Open Font License (free for web use) -->
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts: Determination Mono/Sans (CC BY-NC-ND, fan recreation) and Pixel Operator (CC0). See CREDITS.md -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div class="scanlines" aria-hidden="true"></div>
 
     <header class="topbar">
-        <button class="icon-btn" id="sound-btn" aria-label="Toggle text sounds" title="Text sounds">♪</button>
+        <button class="icon-btn" id="sound-btn" aria-label="Sound on or off" title="Sound (off by default)" aria-pressed="false">🔇</button>
         <h1 class="logo" id="logo" title="Determindle">DETERMIN<span class="logo-dle">DLE</span></h1>
         <span class="day-tag" id="chip-day">#1</span>
     </header>
@@ -97,7 +94,7 @@
         </section>
 
         <footer class="footer">
-            <p>* A non-commercial fan game. UNDERTALE and DELTARUNE belong to Toby Fox. No ads, no official assets: all art, fonts and sounds here are original or openly licensed.</p>
+            <p>* Unofficial non-commercial fan game, not affiliated with Toby Fox. UNDERTALE and DELTARUNE characters and sprites © Toby Fox. Images via the Undertale/Deltarune Wiki. No ads. <a href="https://github.com/Ryan-Brosius/Determindle/blob/main/CREDITS.md">Credits</a></p>
             <p>* Your stats are saved in this browser. Made by <a href="https://ryanbrosius.com">Ryan Brosius</a> · also try <a href="https://ryanbrosius.com/ReZerodle/">ReZerodle</a> and <a href="https://ryanbrosius.com/Enginedle/">Enginedle</a></p>
             <p><button class="link-btn" id="choose-btn">* Choose your difficulty</button></p>
         </footer>
@@ -168,6 +165,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="js/data.js"></script>
+    <script src="js/portraits.js"></script>
     <script src="js/sound.js"></script>
     <script src="js/app.js"></script>
     <script src="js/eggs.js"></script>

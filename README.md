@@ -5,8 +5,10 @@ A daily guessing game for UNDERTALE and DELTARUNE characters (chapters 1-4), in 
 Guess a character and each attribute (game, debut, species, home, role, colour, what they fight with) turns green, yellow or red. A new character arrives every day at local midnight. It runs on the same structure as [ReZerodle](https://ryanbrosius.com/ReZerodle/).
 
 ## Rules this project keeps
-- **Fan-made and non-commercial. No ads.** Toby Fox's published policy covers merch and music. It bans crowdfunding and selling through big online stores, and it says nothing that allows monetised fan games, so this game carries no ads, donations or paid features.
-- **No official assets.** There are no ripped sprites, music, sounds or official fonts. Portraits are colour blocks with monograms, sounds are WebAudio square-wave blips, and the fonts are Pixelify Sans and VT323 (both SIL Open Font License, from Google Fonts).
+- **Fan-made and non-commercial: no ads, no donations, no paid features.** Toby Fox's published fan policy bans crowdfunding and selling through big online stores. Ryan confirmed no ads on this game.
+- **Character sprites** are official in-game sprites from the Undertale/Deltarune wikis, saved locally (not hotlinked) and credited in `CREDITS.md`.
+- **Fonts** are self-hosted: Determination Mono/Sans (a fan recreation, CC BY-NC-ND, used unmodified) and Pixel Operator (CC0).
+- **Sound** is off by default. The built-in blips are synthesized; optional short SFX files can go in `sfx/` (see `sfx/README.md`). No music.
 - The name avoids the trademarked game titles.
 
 ## Run locally
@@ -21,7 +23,8 @@ Then open http://localhost:5519/.
 - `js/data.js`: the character roster and the answer quips
 - `js/app.js`: game logic, daily answer, stats, sharing
 - `js/eggs.js`: secrets (please don't spoil them in public)
-- `js/sound.js`: text blips
+- `js/sound.js`: sound (off by default; optional files in `sfx/`)
+- `js/portraits.js`, `img/chars/`: character sprites (see `CREDITS.md`)
 - `DATA-NOTES.md`: how each column is decided, and entries worth checking
 
 ## Daily answer
