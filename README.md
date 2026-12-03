@@ -31,3 +31,6 @@ Then open http://localhost:5519/.
 Puzzle #1 is 3 Dec 2026. The roster is shuffled with a fixed seed for each pass through it, so there are no repeats until every character has been used. **Adding or renaming a character changes the order**, so make roster changes at the start of a new cycle or accept a one-day reshuffle.
 
 UNDERTALE and DELTARUNE are © Toby Fox. This project is not affiliated with or endorsed by Toby Fox or his team.
+
+## Visitor count
+`js/visit.js` adds one anonymous +1 per browser per day to the visitor counter on [Ryan's game shelf](https://ryanbrosius.com/games/) (settings in `site-config.js` in the [games repo](https://github.com/Ryan-Brosius/games)). No ads, no personal data. See `privacy.html`.
