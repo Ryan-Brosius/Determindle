@@ -33,9 +33,16 @@ body {
     line-height: 1.25;
     min-height: 100vh;
     -webkit-font-smoothing: none;
-    cursor: var(--heart);
 }
-button, a, .option, input { cursor: var(--heart); }
+/* No grey/blue flash over the whole page when tapping on phones */
+html, body, * { -webkit-tap-highlight-color: transparent; }
+/* SOUL heart cursor only on devices with a real mouse (on touch screens a page-wide
+   custom cursor makes the browser treat the whole page as one big clickable thing) */
+@media (hover: hover) and (pointer: fine) {
+    body { cursor: var(--heart); }
+    button, a, .option, input { cursor: var(--heart); }
+}
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 a { color: var(--yellow); }
 .muted { color: var(--dim); }
 
