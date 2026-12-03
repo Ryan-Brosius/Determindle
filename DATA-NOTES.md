@@ -1,6 +1,6 @@
 # Data notes
 
-The roster has 50 characters in `js/data.js`. I compiled the facts from general knowledge of the games; nobody has checked them against a wiki yet. Fans will point out mistakes, so check the entries flagged below before promoting the game widely.
+The roster has 51 characters in `js/data.js`. I compiled the facts from general knowledge of the games; nobody has checked them against a wiki yet. Fans will point out mistakes, so check the entries flagged below before promoting the game widely.
 
 ## Column rules
 | Column | Values | Match rule |
