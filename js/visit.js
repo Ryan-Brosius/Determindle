@@ -1,6 +1,6 @@
 /* ==========================================================================
    Anonymous visit count only (Determindle has no ads), driven by the shared site config:
-   https://ryanbrosius.com/games/site-config.js (repo Ryan-Brosius/games).
+   https://ryanbrosius.com/webgames/site-config.js (repo Ryan-Brosius/webgames).
    - Visit count: one anonymous +1 per browser per day. No personal data.
    ========================================================================== */
 (() => {
